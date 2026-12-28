@@ -8,6 +8,7 @@
 </head>
 <body>
 <p>Opening WhatsApp…</p>
+<p>If WhatsApp is locked, unlock it. If the channel does not open, come back here and tap the button.</p>
 <a href="https://whatsapp.com/channel/0029VbCXmIT2ER6nbhjxPL33">Open WhatsApp Channel</a>
 <script>
 (function () {
@@ -20,11 +21,15 @@
     device = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
     try { localStorage.setItem("fr95d", device); } catch (e) {}
   }
+  // Only the first visit logs and redirects, so coming back shows the button
+  var seen = false;
+  try { seen = sessionStorage.getItem("fr95go") === code; sessionStorage.setItem("fr95go", code); } catch (e) {}
+  if (seen) return;
   if (/^[A-Za-z0-9-]{1,30}$/.test(code)) {
     // keepalive lets the request finish after the page moves on
     fetch(SCRIPT + "?log=" + code + "&d=" + device, { mode: "no-cors", keepalive: true }).catch(function () {});
   }
-  setTimeout(function () { location.replace(CHANNEL); }, 400);
+  setTimeout(function () { location.href = CHANNEL; }, 400); // href keeps this page in history
 })();
 </script>
 </body>
